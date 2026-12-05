@@ -31,8 +31,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Unpack
-        run: 7z x build.zip
+      - name: Unpack build.zip if available
+        if: hashFiles('validation/build.zip') != ''
+        run: 7z x validation/build.zip -ovalidation/ -y
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
